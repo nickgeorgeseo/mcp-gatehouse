@@ -32,7 +32,7 @@ def build(policy, stream, ran):
 
 @pytest.mark.parametrize("verdict", ["no", "denied", {"approved": False}, 0.0001, ["n"]])
 async def test_truthy_non_true_verdict_is_not_an_approval(verdict):
-    """README: an approver 'returns True to allow'. Anything else must deny."""
+    """docs/guide.md: an approver 'returns True to allow'. Anything else must deny."""
     stream, ran = io.StringIO(), []
     mcp = build(Policy(approver=lambda req: verdict), stream, ran)
     async with Client(mcp) as client:
@@ -50,7 +50,7 @@ async def first_round(client, args):
 
 @pytest.mark.parametrize("content", [{"approve": "yes"}, {"approve": "true"}, {"approve": 1}, {"approve": "on"}])
 async def test_malformed_approve_value_is_a_refusal_round_trip(content):
-    """README: 'Anything but a ticked box (..., a malformed answer) is a refusal.'
+    """docs/guide.md: 'Anything but a ticked box (..., a malformed answer) is a refusal.'
     The schema says boolean; a string/int is malformed."""
     stream, ran = io.StringIO(), []
     mcp = build(Policy(approver=ElicitationApprover()), stream, ran)

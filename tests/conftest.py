@@ -20,7 +20,7 @@ def anyio_backend():
 @pytest.fixture(autouse=True)
 def every_audit_line_matches_the_schema(monkeypatch):
     """Every record any test's gate writes is checked against the documented
-    schema, as a JSON reader would see it: the README's table and
+    schema, as a JSON reader would see it: the guide's table and
     docs/audit-line.schema.json can't drift from the code unnoticed."""
     original = AuditLog.record
     problems: list[str] = []

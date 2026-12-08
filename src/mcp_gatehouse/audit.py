@@ -8,7 +8,7 @@ The default sink is an append-only JSONL file. A sink is anything with a
 ``write(record)`` method (:class:`AuditSink`), so the same records can go
 to a logging pipeline, OpenTelemetry, or an HTTP collector instead. Wrap
 a slow one in :class:`BufferedSink` to write it off the request path. The
-record's fields are documented in the README and in
+record's fields are documented in ``docs/guide.md`` and in
 ``docs/audit-line.schema.json``.
 """
 

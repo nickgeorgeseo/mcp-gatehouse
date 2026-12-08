@@ -2,7 +2,7 @@
   "$schema": "https://json-schema.org/draft/2020-12/schema",
   "$id": "https://github.com/nickgeorgeseo/mcp-gatehouse/blob/main/docs/audit-line.schema.json",
   "title": "mcp-gatehouse audit line",
-  "description": "One record per tool call, as mcp-gatehouse hands it to the audit sink and as JsonlSink writes it, one JSON object per line. The README's audit section says when each field appears.",
+  "description": "One record per tool call, as mcp-gatehouse hands it to the audit sink and as JsonlSink writes it, one JSON object per line. The audit log section of docs/guide.md says when each field appears.",
   "type": "object",
   "additionalProperties": false,
   "required": ["ts", "call_id", "tool", "tier", "outcome", "arguments"],

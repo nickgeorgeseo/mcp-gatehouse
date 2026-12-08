@@ -201,7 +201,7 @@ def test_the_schema_rejects_what_the_gate_never_writes(bad):
 
 async def test_every_kind_of_line_the_gate_writes_fits_the_schema():
     """A tour through the outcomes, so the schema is exercised on real lines
-    (the autouse fixture checks each one), and the fields the README table
+    (the autouse fixture checks each one), and the fields the guide's table
     lists are the fields that appear."""
     seen: list[dict] = []
     mcp = MCPServer("audit-tour")

@@ -235,6 +235,9 @@ with row locks and row-level security, see
 - **A block list.** Turn off any tool by name.
 - **A time limit.** If loading the record and checking the rule take more
   than five seconds, the call is refused.
+- **No hidden text.** If a tool's name, description, or settings hide
+  characters that people can't see, the tool can't be added. See
+  [which characters are refused](docs/guide.md#authorization-a-runtime-invariant).
 
 ## How it works
 

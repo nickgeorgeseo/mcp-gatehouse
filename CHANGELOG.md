@@ -5,6 +5,61 @@ All notable changes to `mcp-gatehouse`. The public API (`Gatehouse`,
 with one deliberate exception: 0.6.0's authorization invariant is
 breaking, and its release notes say how to migrate.
 
+## 0.7.0 — 2026-12-14
+
+### Breaking: tools with hidden characters are refused
+
+A tool whose text for the model hides a character that someone reviewing
+the code can't see now raises when it is registered, so the server
+doesn't start. The check covers the tool's name, title, description and
+every string in its input and output schema (parameter descriptions,
+enum values, defaults, icons and `_meta`). It reads the tool back from
+the server, so docstrings and `Field(description=...)` are covered too.
+
+- The characters: zero-width and other format characters, bidi overrides,
+  the tag block, variation selectors, control characters other than
+  newline and tab, every space but the plain one, and private-use or
+  unassigned code points.
+- The error names the place and the code point, and never prints the
+  character: `U+200B ZERO WIDTH SPACE in the description of parameter
+  'order_id'`.
+- Open resources and prompts get the same check on what the server lists
+  for them. The server's name and instructions get it when the
+  `Gatehouse` is created.
+- Accented letters, CJK, dashes and plain emoji pass.
+
+This catches text that came from somewhere else (a pasted docstring, a
+description built from config or a database, generated code) that nobody
+could see on review. It reads only what the server lists, not what a tool
+returns, a resource reads or a prompt renders.
+
+**Before you upgrade:** there is no opt-out yet, and some legitimate text
+is refused. A server that started on 0.6 may not start on 0.7 if any tool
+text has one of these:
+
+- an emoji sequence with the zero-width joiner (U+200D) or U+FE0F,
+- a no-break space (French puts one before a colon) or an ideographic
+  space (Japanese),
+- a zero-width non-joiner (Persian),
+- a carriage return, from a file with Windows line endings,
+- an emoji newer than the Unicode tables of the Python you run.
+
+Pin `mcp-gatehouse<0.7` until that text is cleaned up.
+
+### Changed
+
+- The text a person approves on (the terminal prompt and the client's
+  form) and the changed-record refusal now also escape variation selectors
+  and the other default-ignorable characters, using the same definition as
+  the registration check.
+
+### Docs
+
+- The README is rewritten in plain language and leads with the demo. The
+  detailed reference (policies, deadlines, the check and the write, lists,
+  approvers, every audit-log field, sinks, the trust table, design notes)
+  moved word for word to [docs/guide.md](https://github.com/nickgeorgeseo/mcp-gatehouse/blob/main/docs/guide.md).
+
 ## 0.6.1 — 2026-11-16
 
 ### A changed record says what changed

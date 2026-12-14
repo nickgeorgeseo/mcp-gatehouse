@@ -43,6 +43,14 @@ You need Python 3.10 or newer. pip also installs the official
 [`mcp` Python SDK](https://github.com/modelcontextprotocol/python-sdk) for
 you. There is nothing else to set up: no proxy, and no extra service.
 
+> **Upgrading from 0.6?** Version 0.7 refuses a tool whose text hides
+> characters people can't see. Some real text counts, like emoji
+> sequences, no-break spaces, and Windows line endings. If your server
+> won't start, the error tells you where to look. To wait, pin
+> `mcp-gatehouse<0.7`. The
+> [release notes](https://github.com/nickgeorgeseo/mcp-gatehouse/blob/main/CHANGELOG.md#breaking-tools-with-hidden-characters-are-refused)
+> list every case.
+>
 > **Upgrading from 0.5?** Version 0.6 is stricter. Every tool now needs a
 > rule (`authorize=`). A stdio server now needs a `local_caller=`, or it
 > says no to every call. To keep the old behavior for now, pin
@@ -296,6 +304,7 @@ your server never runs unguarded.
 
 | `mcp-gatehouse` | SDK | Server class |
 |---|---|---|
+| `0.7.x` | `mcp>=2.3,<3` | `MCPServer` |
 | `0.6.x` | `mcp>=2.3,<3` | `MCPServer` |
 | `0.5.x` | `mcp>=2,<3` | `MCPServer` |
 | `0.4.x` | `mcp>=2,<3` | `MCPServer` |

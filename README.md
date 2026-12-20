@@ -1,4 +1,6 @@
 # mcp-gatehouse
+[![Indexed on TensorBlock MCP Index](https://mcp-index.tensorblock.co/v1/servers/github-nickgeorgeseo-mcp-gatehouse-99f5ca58/badge.svg)](https://www.tensorblock.co/mcp/servers/github-nickgeorgeseo-mcp-gatehouse-99f5ca58)
+
 
 **Project page & docs:** [nickgeorgeai.com/open-source/mcp-gatehouse](https://nickgeorgeai.com/open-source/mcp-gatehouse) · [PyPI](https://pypi.org/project/mcp-gatehouse/)
 
